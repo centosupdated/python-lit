@@ -7,6 +7,7 @@
 %endif
 
 #%%global rc_ver 1
+%global post_ver 1
 %global baserelease 1
 
 %bcond_without check
@@ -16,16 +17,14 @@
 %{!?py2_install: %global py2_install %{expand: CFLAGS="%{optflags}" %{__python2} setup.py %{?py_setup_args} install -O1 --skip-build --root %{buildroot}}}
 
 Name: python-%{srcname}
-Version: 0.10.0
+Version: 0.11.0
 Release: %{baserelease}%{?rc_ver:.rc%{rc_ver}}%{?dist}
 BuildArch: noarch
 
 License: NCSA
 Summary: Tool for executing llvm test suites
 URL: https://pypi.python.org/pypi/lit
-Source0: https://files.pythonhosted.org/packages/e7/56/7967ff7ea510c12a4f3d5f6582a416ff74bd6b1194be265c979df6701c56/lit-0.10.0.tar.gz
-
-Patch0: version.patch
+Source0: %{pypi_source %{srcname} %{version}%{?post_ver:.post%{post_ver}}}
 
 # for file check
 %if %{with check}
@@ -63,7 +62,7 @@ lit is a tool used by the LLVM project for executing its test suites.
 %endif
 
 %prep
-%autosetup -n %{srcname}-%{version}%{?rc_ver:rc%{rc_ver}} -p4
+%autosetup -n %{srcname}-%{version}%{?rc_ver:rc%{rc_ver}}%{?post_ver:.post%{post_ver}} -p4
 
 %build
 %py3_build
@@ -92,12 +91,14 @@ sed -i -e '1{\@^#!/usr/bin/env python@d}' %{buildroot}%{python2_sitelib}/%{srcna
 %endif
 
 %files -n python3-%{srcname}
+%license LICENSE.TXT
 %doc README.txt
 %{python3_sitelib}/*
 %{_bindir}/lit
 
 %if 0%{?with_python2}
 %files -n python2-%{srcname}
+%license LICENSE.TXT
 %doc README.txt
 %{python2_sitelib}/*
 %if %{undefined with_python2}
@@ -106,6 +107,12 @@ sed -i -e '1{\@^#!/usr/bin/env python@d}' %{buildroot}%{python2_sitelib}/%{srcna
 %endif
 
 %changelog
+* Thu Oct 29 2020 sguelton@redhat.com - 0.11.0-1
+- 0.11.0 final release
+
+* Thu Sep 17 2020 sguelton@redhat.com - 0.11.0-0.1.rc1
+- 0.11.0 rc1 Release
+
 * Thu Apr 9 2020 sguelton@redhat.com - 0.10.0-1
 - 0.10.0 final release
 
