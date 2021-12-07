@@ -6,9 +6,9 @@
 %global with_python2 1
 %endif
 
-#%%global rc_ver 1
+%global lit_version 13.0.0
+#global rc_ver 1
 #%%global post_ver 1
-%global baserelease 2
 
 %bcond_without check
 
@@ -17,14 +17,14 @@
 %{!?py2_install: %global py2_install %{expand: CFLAGS="%{optflags}" %{__python2} setup.py %{?py_setup_args} install -O1 --skip-build --root %{buildroot}}}
 
 Name: python-%{srcname}
-Version: 12.0.1
-Release: %{?rc_ver:0.}%{baserelease}%{?rc_ver:.rc%{rc_ver}}%{?dist}
+Version: %{lit_version}%{?rc_ver:~rc%{rc_ver}}
+Release: 1%{?dist}
 BuildArch: noarch
 
 License: NCSA
 Summary: Tool for executing llvm test suites
 URL: https://pypi.python.org/pypi/lit
-Source0: %{pypi_source %{srcname} %{version}%{?rc_ver:rc%{rc_ver}}%{?post_ver:.post%{post_ver}}}
+Source0: %{pypi_source %{srcname} %{lit_version}%{?rc_ver:rc%{rc_ver}}%{?post_ver:.post%{post_ver}}}
 
 # for file check
 %if %{with check}
@@ -62,7 +62,7 @@ lit is a tool used by the LLVM project for executing its test suites.
 %endif
 
 %prep
-%autosetup -n %{srcname}-%{version}%{?rc_ver:rc%{rc_ver}}%{?post_ver:.post%{post_ver}} -p4
+%autosetup -n %{srcname}-%{lit_version}%{?rc_ver:rc%{rc_ver}}%{?post_ver:.post%{post_ver}} -p4
 
 %build
 %py3_build
@@ -107,6 +107,9 @@ sed -i -e '1{\@^#!/usr/bin/env python@d}' %{buildroot}%{python2_sitelib}/%{srcna
 %endif
 
 %changelog
+* Tue Oct 12 2021 Timm Bäder <tbaeder@redhat.com> - 13.0.0-1
+- Release 13.0.0
+
 * Tue Aug 10 2021 Mohan Boddu <mboddu@redhat.com> - 12.0.1-2
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
