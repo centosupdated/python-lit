@@ -6,7 +6,7 @@
 %global with_python2 1
 %endif
 
-%global lit_version 13.0.0
+%global lit_version 13.0.1
 #global rc_ver 1
 #%%global post_ver 1
 
@@ -107,6 +107,9 @@ sed -i -e '1{\@^#!/usr/bin/env python@d}' %{buildroot}%{python2_sitelib}/%{srcna
 %endif
 
 %changelog
+* Wed Feb 02 2022 Tom Stellard <tstellar@redhat.com> - 13.0.1-1
+- 13.0.1 Release
+
 * Tue Oct 12 2021 Timm Bäder <tbaeder@redhat.com> - 13.0.0-1
 - Release 13.0.0
 
