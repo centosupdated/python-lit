@@ -1,4 +1,4 @@
-%global lit_version 14.0.0
+%global lit_version 14.0.6
 #global rc_ver 1
 #%%global post_ver 1
 
@@ -56,6 +56,9 @@ sed -i -e '1{\@^#!/usr/bin/env python@d}' %{buildroot}%{python3_sitelib}/lit/*.p
 %{_bindir}/lit
 
 %changelog
+* Mon Jun 27 2022 Tom Stellard <tstellar@redhat.com> - 14.0.6-1
+- Update to 14.0.6
+
 * Thu Apr 07 2022 Timm Bäder <tbaeder@redhat.com> - 14.0.0-1
 - Update to 14.0.0
 
