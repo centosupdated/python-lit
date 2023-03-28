@@ -1,4 +1,4 @@
-%global lit_version 14.0.6
+%global lit_version 15.0.7
 #global rc_ver 1
 #%%global post_ver 1
 
@@ -46,7 +46,7 @@ sed -i -e '1{\@^#!/usr/bin/env python@d}' %{buildroot}%{python3_sitelib}/lit/*.p
 
 %if %{with check}
 %check
-%{__python3} lit.py tests
+%{__python3} lit.py -v tests
 %endif
 
 %files -n python3-lit
@@ -56,6 +56,12 @@ sed -i -e '1{\@^#!/usr/bin/env python@d}' %{buildroot}%{python3_sitelib}/lit/*.p
 %{_bindir}/lit
 
 %changelog
+* Thu Jan 19 2023 Tom Stellard <tstellar@redhat.com> - 15.0.7-1
+- Update to lit 15.0.7
+
+* Tue Sep 06 2022 Nikita Popov <npopov@redhat.com> - 15.0.0-1
+- Update to lit 15.0.0
+
 * Mon Jun 27 2022 Tom Stellard <tstellar@redhat.com> - 14.0.6-1
 - Update to 14.0.6
 
