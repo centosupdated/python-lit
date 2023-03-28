@@ -1,18 +1,17 @@
-%global lit_version 14.0.0
-#global rc_ver 1
-#%%global post_ver 1
+%global lit_version 15.0.7
+#%%global post_ver 0
 
 %bcond_without check
 
 Name: python-lit
-Version: %{lit_version}%{?rc_ver:~rc%{rc_ver}}
+Version: %{lit_version}
 Release: 1%{?dist}
 BuildArch: noarch
 
 License: NCSA
 Summary: Tool for executing llvm test suites
 URL: https://pypi.python.org/pypi/lit
-Source0: %{pypi_source lit %{lit_version}%{?rc_ver:rc%{rc_ver}}%{?post_ver:.post%{post_ver}}}
+Source0: %{pypi_source lit %{lit_version}%{?post_ver:.post%{post_ver}}}
 
 # for file check
 %if %{with check}
@@ -33,7 +32,7 @@ Requires: python3-setuptools
 lit is a tool used by the LLVM project for executing its test suites.
 
 %prep
-%autosetup -n lit-%{lit_version}%{?rc_ver:rc%{rc_ver}}%{?post_ver:.post%{post_ver}} -p4
+%autosetup -n lit-%{lit_version}%{?post_ver:.post%{post_ver}} -p4
 
 %build
 %py3_build
@@ -46,7 +45,7 @@ sed -i -e '1{\@^#!/usr/bin/env python@d}' %{buildroot}%{python3_sitelib}/lit/*.p
 
 %if %{with check}
 %check
-%{__python3} lit.py tests
+%{__python3} lit.py -v tests
 %endif
 
 %files -n python3-lit
@@ -56,6 +55,18 @@ sed -i -e '1{\@^#!/usr/bin/env python@d}' %{buildroot}%{python3_sitelib}/lit/*.p
 %{_bindir}/lit
 
 %changelog
+* Tue Jan 17 2023 Konrad Kleine <kkleine@redhat.com> - 15.0.7-1
+- Update to 15.0.7
+
+* Tue Dec 06 2022 Konrad Kleine <kkleine@redhat.com> - 15.0.6-1
+- Update to 15.0.6
+
+* Thu Sep 22 2022 Konrad Kleine <kkleine@redhat.com> - 15.0.1-1
+- Update to 15.0.1
+
+* Tue Sep 20 2022 Konrad Kleine <kkleine@redhat.com> - 15.0.0-1
+- Update to 15.0.0
+
 * Wed Apr 13 2022 Timm Bäder <tbaeder@redhat.com> - 14.0.0-1
 - Update to 14.0.0
 
